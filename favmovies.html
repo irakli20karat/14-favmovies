@@ -1,0 +1,49 @@
+<style>
+    body {
+        margin-left: 4%;
+        margin-right: 4%;
+        margin-top: 2%;
+
+        font-family: Tahoma,serif;
+        font-size: 1.3em;
+
+        color: aliceblue;
+        background-color: #151515;
+    }
+</style>
+<head>
+    <title>Movie Ranking</title>
+</head>
+<body>
+    <h1>The best movies according to Ika</h1>
+    <h2>My top 3 movies of all-time.</h2>
+    <hr/>
+    <ol id="list" type="I">
+    </ol>
+</body>
+<script>
+    //Trust me, over-engineering results in higher salaries.
+
+    var names = {
+        "Maze Runner (1-4)":"Felt really strained and drawn into the plot watching this",
+        "The Naked Gun":"Funnies and such",
+        "Gladiator":"Peak movie about the Roman empire and its internal politics"
+    }
+
+    window.onload = function() {
+        for (const title in names) {
+            if (names.hasOwnProperty(title)) {
+                const description = names[title];
+                const li = document.createElement('li');
+                const h3 = document.createElement('h3');
+                h3.textContent = title;
+                const p = document.createElement('p');
+                p.textContent = description;
+                li.appendChild(h3);
+                li.appendChild(p);
+
+                document.getElementById('list').appendChild(li);
+            }
+        }
+    }
+</script>
